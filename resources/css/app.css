@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
+
+/* Vazirmatn renders Kurdish (Sorani) correctly and has Latin letters and Western digits,
+   so one bundled font serves both languages and works without internet font services.
+   License: resources/fonts/Vazirmatn-OFL.txt */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        @apply bg-slate-100 text-slate-900 antialiased;
+    }
+    /* Large, easy-to-hit form controls for gloved hands (min 44 px). */
+    input, select, textarea, button {
+        font-size: 1rem;
+    }
+}
+
+/* Reusable building blocks (Tailwind v4 utilities so they can be combined with @apply). */
+@utility input {
+        @apply block w-full min-h-12 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900
+               shadow-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/30;
+}
+
+@utility input-error {
+        @apply border-red-500 focus:border-red-600 focus:ring-red-600/30;
+}
+
+@utility label {
+        @apply mb-1 block text-sm font-semibold text-slate-700;
+}
+
+@utility btn {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-2 text-base font-semibold
+               transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50;
+}
+
+@utility btn-primary {
+        @apply btn bg-teal-700 text-white hover:bg-teal-800 focus:ring-teal-600;
+}
+
+@utility btn-secondary {
+        @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 focus:ring-slate-400;
+}
+
+@utility btn-danger {
+        @apply btn bg-red-700 text-white hover:bg-red-800 focus:ring-red-600;
+}
+
+@utility card {
+        @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm;
+}
+
+@utility badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+/* Hide Alpine elements until Alpine has started. */
+[x-cloak] {
+    display: none !important;
+}
