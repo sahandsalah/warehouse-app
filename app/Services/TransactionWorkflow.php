@@ -11,6 +11,7 @@ use App\Models\Transaction;
 use App\Models\TransactionStatusHistory;
 use App\Models\User;
 use App\Support\AuditLogger;
+use App\Support\Counting;
 use App\Support\Quantity;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
@@ -224,9 +225,15 @@ class TransactionWorkflow
     /**
      * What may be taken for this type: warehouse stock for exports, the team's holding for returns,
      * null for imports. Returns item_id => quantity.
+     * Null (= no limit) for every type when stock limits are switched off (STOCK_LIMITS=false):
+     * then the form shows no "in stock" numbers, and Submit and approval check no stock.
      */
     public function available(?TransactionType $type, ?Team $team, ?string $otherName): ?Collection
     {
+        if (! Counting::stockLimits()) {
+            return null;
+        }
+
         return match ($type) {
             TransactionType::Export => $this->stock->warehouse(),
             TransactionType::Return => $team ? $this->stock->team($team->id, $team->is_other ? (string) $otherName : null) : collect(),

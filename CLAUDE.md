@@ -6,6 +6,9 @@
   (no `name_ku`); units `pcs` (whole numbers) and `m` (decimals); team "Ali" added; reference number given
   at first Submit; drafts must pass the same checks as Submit; no low-stock section; no Correction type;
   "remember me" overrides the 8-hour session; "stock on a date" uses transaction_date.
+- Owner decision 2026-11-26 (entering old handwritten receipts): switches in config/warehouse.php, set in .env as
+  STOCK_LIMITS=false (no stock limits, warehouse stock screens hidden) and COUNT_PENDING=true (pending counts
+  right after Submit). Defaults keep the spec; phpunit.xml pins the defaults. Use App\Support\Counting.
 - Use PHP via `bin\php.cmd` and Composer via `bin\composer.cmd` (PHP 8.3 at C:\PHP + `.php\php.ini`).
   XAMPP's own PHP is 8.0 and must not be used or changed. Run the dev server with `bin\serve.cmd`.
 - Tests: `bin\php.cmd artisan test` (MariaDB database `warehouse_app_test`).

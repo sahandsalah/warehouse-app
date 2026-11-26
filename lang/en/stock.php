@@ -14,6 +14,7 @@ return [
     'current' => 'Current stock',
     'only_in_stock' => 'Show only items in stock',
     'approved_only' => 'Counts approved transactions only.',
+    'counts_pending' => 'Counts approved and pending (sent, not yet reviewed) transactions.',
     'holds_nothing' => 'This team holds nothing right now.',
     'no_holdings' => 'No team holds anything right now.',
     'matrix_hint' => 'Swipe sideways to see all teams. Tap an item for its history.',

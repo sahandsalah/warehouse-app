@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Enums\TransactionStatus;
 use App\Enums\TransactionType;
+use App\Support\Counting;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -119,7 +119,7 @@ class StockService
             ->leftJoin('users as rv', 'rv.id', '=', 't.reviewed_by')
             ->select([
                 't.id as transaction_id', 't.reference', 't.type', 't.transaction_date', 't.imported_from',
-                't.other_team_name', 'tm.name as team_name', 'tm.is_other', 'rv.name as approved_by', 'tl.quantity',
+                't.other_team_name', 'tm.name as team_name', 'tm.is_other', 'rv.name as approved_by', 'tl.quantity', 't.status',
             ])
             ->orderByDesc('t.transaction_date')
             ->orderByDesc('t.id');
@@ -139,7 +139,7 @@ class StockService
     {
         return DB::table('transaction_lines as tl')
             ->join('transactions as t', 't.id', '=', 'tl.transaction_id')
-            ->where('t.status', TransactionStatus::Approved->value)
+            ->whereIn('t.status', Counting::statuses())   // approved only, or approved + pending (config/warehouse.php)
             ->when($asOf, fn ($q) => $q->whereDate('t.transaction_date', '<=', $asOf));
     }
 }

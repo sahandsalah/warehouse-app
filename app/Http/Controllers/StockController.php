@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Item;
 use App\Models\Team;
 use App\Services\StockService;
+use App\Support\Counting;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -12,15 +14,20 @@ use Illuminate\View\View;
 /**
  * Stock screens (spec section 7), for every role (stock.view):
  * warehouse stock, team holdings, the items × teams matrix, and each item's movement history.
- * All numbers come from approved transactions only (StockService).
+ * Numbers come from the transactions that count (approved, or approved + pending: config/warehouse.php).
+ * With STOCK_LIMITS=false the warehouse stock screen is hidden and Stock opens on team holdings.
  */
 class StockController extends Controller
 {
     public function __construct(private readonly StockService $stock) {}
 
     /** One row per item: Imported, Exported, Returned, Current. Inactive items are shown only if they have stock. */
-    public function warehouse(Request $request): View
+    public function warehouse(Request $request): View|RedirectResponse
     {
+        if (! Counting::stockLimits()) {
+            return redirect()->route('stock.teams');
+        }
+
         $summary = $this->stock->warehouseSummary();
         $empty = ['imported' => 0.0, 'exported' => 0.0, 'returned' => 0.0, 'current' => 0.0];
 

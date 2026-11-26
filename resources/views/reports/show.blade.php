@@ -24,7 +24,12 @@
         </a>
     </div>
 
-    <p class="mb-3 text-sm text-slate-600">{{ $report->period }} · {{ __('reports.row_count', ['count' => count($report->rows)]) }}</p>
+    <p class="text-sm text-slate-600">{{ $report->period }} · {{ __('reports.row_count', ['count' => count($report->rows)]) }}</p>
+    @unless ($key === 'register')
+        <x-counting-note class="mb-3" />
+    @else
+        <div class="mb-3"></div>
+    @endunless
 
     @if (empty($report->rows))
         <div class="card text-slate-600">{{ __('reports.no_rows') }}</div>

@@ -14,7 +14,7 @@
             ? ['route' => 'transactions.create', 'icon' => 'plus', 'label' => __('nav.new'), 'active' => 'transactions.create'] : null,
         ['route' => 'transactions.index', 'icon' => 'list', 'label' => __('nav.transactions'), 'active' => ['transactions.index', 'transactions.show', 'transactions.edit']],
         $user->can(P::StockView)
-            ? ['route' => 'stock.index', 'icon' => 'box', 'label' => __('nav.stock'), 'active' => 'stock.*'] : null,
+            ? ['route' => \App\Support\Counting::stockLimits() ? 'stock.index' : 'stock.teams', 'icon' => 'box', 'label' => __('nav.stock'), 'active' => 'stock.*'] : null,
         ['route' => 'more', 'icon' => 'menu', 'label' => __('nav.more'), 'active' => ['more', 'settings.*', 'profile', 'reports.*', 'audit.*', 'password.*', 'notifications.*']],
     ]));
     // Counters shown on every page (spec section 6): pending items for Managers, unread notifications for everyone.

@@ -2,10 +2,14 @@
 @use('App\Support\Quantity')
 {{-- Movement history of one item (spec section 7): date, reference, type, team or source, quantity, approved by. --}}
 <x-layouts.app :title="$item->name">
-    <div class="card mb-4 flex items-center justify-between">
-        <span class="text-slate-600">{{ __('stock.current') }}</span>
-        <span class="text-2xl font-bold text-teal-800" dir="ltr">{{ Quantity::format($current) }} {{ $item->unit->value }}</span>
-    </div>
+    {{-- Warehouse stock is only meaningful with stock limits on (STOCK_LIMITS); otherwise there may be no imports. --}}
+    @if (\App\Support\Counting::stockLimits())
+        <div class="card mb-4 flex items-center justify-between">
+            <span class="text-slate-600">{{ __('stock.current') }}</span>
+            <span class="text-2xl font-bold text-teal-800" dir="ltr">{{ Quantity::format($current) }} {{ $item->unit->value }}</span>
+        </div>
+    @endif
+    <x-counting-note class="mb-3" />
 
     <h2 class="mb-2 text-lg font-semibold">{{ __('stock.history') }}</h2>
     @if ($movements->isEmpty())
@@ -34,7 +38,11 @@
                     <p class="mt-1 text-xs text-slate-600">
                         <span dir="ltr">{{ \Illuminate\Support\Carbon::parse($m->transaction_date)->format('Y-m-d') }}</span>
                         · <span dir="ltr">{{ $m->reference }}</span>
-                        · {{ __('approvals.approved_by') }} {{ $m->approved_by }}
+                        @if ($m->status === 'pending')
+                            · <span class="badge bg-amber-100 text-amber-900">{{ __('transactions.status.pending') }}</span>
+                        @else
+                            · {{ __('approvals.approved_by') }} {{ $m->approved_by }}
+                        @endif
                     </p>
                 </a>
             </li>

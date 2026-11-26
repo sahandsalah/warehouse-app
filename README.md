@@ -148,6 +148,19 @@ Manager and Auditor only. Every report has a date range (this month by default) 
 - **Daily backup:** `php artisan warehouse:backup` runs every night at 02:00 Baghdad time: a compressed database
   dump (newest 30 kept) plus a mirror of new receipt photos. Restore was tested end to end. See [BACKUP.md](BACKUP.md).
 
+## Stock counting switches (owner decision, 2026-11-26)
+
+For entering old handwritten receipts without opening stock, two `.env` switches (see `config/warehouse.php`):
+
+| Switch | Spec default | Now (this PC) | Effect |
+|---|---|---|---|
+| `STOCK_LIMITS` | `true` | `false` | No limits on exports or returns. Warehouse stock screens and "stock on a date" are hidden; Stock opens on team holdings. |
+| `COUNT_PENDING` | `false` | `true` | Submitted (pending) transactions count in holdings and reports right away. Approval still works: reject → fix → resend. |
+
+The receipt photo is still required. To return to full stock counting later, set both back to the spec defaults.
+The report you need for handwritten receipts: **Reports → Movements by team** (exported, returned, still with
+team, per team and item, for any date range, in Excel or PDF).
+
 ### Forgot the Manager password?
 
 There's no email reset. Another Manager can reset it in Settings → Users. If no Manager can log in, someone with

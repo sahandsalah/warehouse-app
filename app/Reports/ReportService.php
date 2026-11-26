@@ -8,6 +8,7 @@ use App\Models\Item;
 use App\Models\Team;
 use App\Models\Transaction;
 use App\Services\StockService;
+use App\Support\Counting;
 use App\Support\Quantity;
 use Illuminate\Support\Facades\DB;
 
@@ -22,6 +23,12 @@ use Illuminate\Support\Facades\DB;
 class ReportService
 {
     public const KEYS = ['register', 'stock_on_date', 'team_holdings', 'team_movements', 'imports'];
+
+    /** Reports offered now: "stock on a date" is hidden when stock limits are off (no opening stock). */
+    public static function available(): array
+    {
+        return array_values(array_filter(self::KEYS, fn ($k) => $k !== 'stock_on_date' || Counting::stockLimits()));
+    }
 
     public function __construct(private readonly StockService $stock) {}
 
@@ -198,7 +205,7 @@ class ReportService
     {
         return DB::table('transaction_lines as tl')
             ->join('transactions as t', 't.id', '=', 'tl.transaction_id')
-            ->where('t.status', TransactionStatus::Approved->value)
+            ->whereIn('t.status', Counting::statuses())
             ->whereBetween('t.transaction_date', [$from, $to]);
     }
 

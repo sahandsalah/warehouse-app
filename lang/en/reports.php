@@ -13,7 +13,7 @@ return [
         'stock_on_date' => 'What the warehouse held on a chosen date.',
         'team_holdings' => 'What each team held on a chosen date, and the items × teams matrix.',
         'team_movements' => 'Exported vs returned per team and item in a period.',
-        'imports' => 'Approved imports per supplier and item in a period.',
+        'imports' => 'Imports per supplier and item in a period.',
     ],
     'period' => 'From :from to :to',
     'as_of' => 'On :date',

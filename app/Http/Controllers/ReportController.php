@@ -20,12 +20,12 @@ class ReportController extends Controller
 {
     public function index(): View
     {
-        return view('reports.index', ['keys' => ReportService::KEYS]);
+        return view('reports.index', ['keys' => ReportService::available()]);
     }
 
     public function show(Request $request, string $report, ReportService $reports, PdfRenderer $pdf): View|Response
     {
-        abort_unless(in_array($report, ReportService::KEYS, true), 404);
+        abort_unless(in_array($report, ReportService::available(), true), 404);
 
         $today = now(config('app.display_timezone'))->toDateString();
         $data = $request->validate([
